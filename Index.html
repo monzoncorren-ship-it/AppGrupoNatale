@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupo Natale</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#fdf4ff;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(to right,#5e2bbf,#c218b8);
+    color:white;
+    padding:18px;
+    font-size:22px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.menu-btn{
+    font-size:26px;
+    cursor:pointer;
+}
+
+/* CONTENIDO */
+.container{
+    padding:20px;
+}
+
+/* SECCIONES */
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+/* HERO */
+.inicio-bg{
+    position:relative;
+    background:url("IMG-20260302-WA0005.jpg");
+    background-size:cover;
+    background-position:center;
+    border-radius:24px;
+    min-height:350px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    padding:130px 20px 20px 20px;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+.inicio-bg::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:45%;
+    background:linear-gradient(to top, rgba(94,43,191,0.85), rgba(94,43,191,0));
+    border-radius:24px;
+}
+
+.inicio-texto{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    color:white;
+}
+
+.inicio-texto p{
+    font-size:17px;
+    margin-bottom:18px;
+    opacity:0.95;
+}
+
+.slogan{
+    font-size:13px;
+    letter-spacing:3px;
+    opacity:0.85;
+}
+
+/* FORMULARIOS */
+.form-box{
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    margin-top:20px;
+    box-shadow:0 8px 20px rgba(123,47,207,0.15);
+}
+
+input, select, textarea{
+    width:100%;
+    padding:14px;
+    margin:8px 0;
+    border-radius:14px;
+    border:1px solid #f3d4ff;
+    font-size:15px;
+    background:#fff6ff;
+}
+
+input:focus, select:focus, textarea:focus{
+    outline:none;
+    border:1px solid #7b2fcf;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:18px;
+    background:#7b2fcf;
+    color:white;
+    font-size:16px;
+    margin-top:15px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#5e2bbf;
+}
+
+/* MENÚ */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-300px;
+    width:300px;
+    height:100%;
+    background:linear-gradient(to bottom,#5e2bbf,#c218b8);
+    color:white;
+    padding:30px 25px;
+    transition:0.4s;
+    z-index:999;
+}
+
+.sidebar.active{
+    left:0;
+}
+
+.sidebar h3{
+    font-size:22px;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    margin-bottom:20px;
+    color:#ffe0ff;
+    text-decoration:none;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.sidebar a:hover{
+    color:white;
+}
+
+/* Overlay */
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    z-index:998;
+}
+
+.overlay.active{
+    display:block;
+}
+
+/* BOTÓN AUTOGESTIÓN */
+.btn-autogestion-float {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 40px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #7b2cbf, #c9184a);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    z-index: 999;
+    transition: 0.3s ease;
+}
+
+.btn-autogestion-float:hover {
+    transform: translateX(-50%) scale(1.05);
+}
+
+/* MODAL */
+.modal-autogestion{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.modal-contenido{
+    background: linear-gradient(135deg, #7b2cbf, #c9184a);
+    padding:25px;
+    width:90%;
+    max-width:400px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+}
+
+.opcion-btn{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.cerrar-btn{
+    margin-top:15px;
+    background:black;
+    color:white;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="menu-btn" onclick="abrirMenu()">☰</div>
+    Grupo Natale
+</header>
+
+<div class="container">
+
+<div id="inicio" class="section active">
+    <div class="inicio-bg" onclick="abrirMenu()">
+        <div class="inicio-texto">
+            <p>Gestioná tus seguros de manera rápida, moderna y segura desde tu celular.</p>
+            <div class="slogan">- NUESTRO COMPROMISO, SU TRANQUILIDAD -</div>
+        </div>
+    </div>
+</div>
+
+<div id="consulta" class="section">
+    <div class="form-box">
+        <h2>Enviar Consulta</h2>
+
+        <input type="text" id="nombreConsulta" placeholder="Nombre completo">
+        <input type="text" id="dniConsulta" placeholder="DNI">
+        <input type="email" id="emailConsulta" placeholder="Correo electrónico">
+        <textarea id="mensajeConsulta" placeholder="Escribí tu consulta"></textarea>
+
+        <button onclick="enviarConsulta()">Enviar por WhatsApp</button>
+
+    </div>
+</div>
+
+<div id="cotizacion" class="section">
+    <div class="form-box">
+        <h2>Solicitar Cotización</h2>
+        <input type="text" id="nombreCoti" placeholder="Nombre completo">
+
+<input type="number" id="dniCoti" placeholder="DNI">
+
+<input type="text" id="cpCoti" placeholder="Código Postal">
+
+<input type="tel" id="telefonoCoti" placeholder="Teléfono">
+
+<input type="email" id="emailCoti" placeholder="Correo electrónico">
+        <select id="tipoCoti" onchange="mostrarCampos()">
+    <option value="">Seleccione tipo de seguro</option>
+    <option value="Automotor">Automotor</option>
+    <option value="Motovehículo">Motovehículo</option>
+    <option value="Accidentes personales">Accidentes personales</option>
+    <option value="Hogar">Hogar</option>
+    <option value="Comercio">Comercio</option>
+    <option value="Responsabilidad Civil">Responsabilidad Civil</option>
+    <option value="Otros">Otros</option>
+        </select>
+
+<div id="camposAutomotor" style="display:none;">
+
+    <input type="text" id="marca" placeholder="Marca">
+    <input type="text" id="modelo" placeholder="Modelo">
+    <input type="text" id="anio" placeholder="Año">
+    <input type="text" id="patente" placeholder="Patente">
+
+</div>
+
+<div id="camposAccidentes" style="display:none;">
+    <input type="text" id="actividad" placeholder="Tipo de actividad">
+    
+    <select id="altura">
+        <option value="">¿Trabaja en altura?</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+    </select>
+
+    <input type="text" id="vigencia" placeholder="Período de vigencia">
+    <input type="number" id="cantidadPersonas" placeholder="Cantidad de personas">
+    <input type="text" id="clausula" placeholder="Cláusula a favor de alguna entidad">
+</div>
+        
+<input type="text" id="detalleCoti">
+        <button onclick="enviarCotizacion()">Solicitar</button>
+    </div>
+</div>
+<div id="cobranzas" class="section">
+    <div class="form-box">
+        <h2>Gestiones de Cobranzas</h2>
+
+        <input type="text" id="cob_nombre" placeholder="Nombre y Apellido">
+        <input type="text" id="cob_dni" placeholder="DNI">
+        <input type="text" id="cob_tipo" placeholder="Tipo de consulta">
+        <input type="text" id="cob_poliza" placeholder="Póliza / Patente">
+
+        <textarea id="cob_mensaje" placeholder="Escriba su consulta"></textarea>
+
+        <button onclick="enviarCobranza()">
+    Enviar por WhatsApp
+</button>
+    </div>
+</div>
+<div id="siniestros" class="section">
+    <div class="form-box">
+        <h2>Gestiones de Siniestros</h2>
+
+        <input type="text" id="sin_nombre" placeholder="Nombre y Apellido">
+        <input type="text" id="sin_dni" placeholder="DNI">
+        <input type="text" id="sin_tipo" placeholder="Tipo de consulta">
+        <input type="text" id="sin_poliza" placeholder="Póliza / Patente">
+
+        <textarea id="sin_mensaje" placeholder="Escriba su consulta"></textarea>
+
+        <button onclick="enviarSiniestro()">
+            Enviar por WhatsApp
+        </button>
+    </div>
+</div>
+<div id="nosotros" class="section">
+    <div class="form-box">
+        <h2>Quiénes Somos</h2>
+
+        <p>En Grupo Natale brindamos asesoramiento integral en seguros con atención personalizada y compromiso real con cada cliente.</p>
+
+        <br>
+
+        <strong>Nicolas Natale</strong><br>
+        Grandes empresas, Organizador.
+        Soporte Comercial, cotización, ventas y asesoramiento integral.<br>
+        +54 9 2983 30-8145<br>
+        nicolasnatale@gruponatale.com.ar
+
+        <br><br>
+        
+        <strong>Vanesa Berrutti</strong><br>
+        Responsable de soporte operativo y gestión de siniestros.<br>
+        +54 9 2944 41-1007<br>
+        vanesaberrutti@gruponatale.com.ar
+
+        <br><br>
+
+        <strong>Alberto Monzon</strong><br>
+        Soporte Comercial, cotización, ventas y asesoramiento integral.<br>
+        +54 9 2983 30-8145<br>
+        comercial@gruponatale.com.ar
+
+        <br><br>
+
+        <strong>Nadia Berrutti</strong><br>
+        Área de cobranzas y seguimiento de bajas.<br>
+        +54 9 2983 53-6253<br>
+        cobranza@gruponatale.com.ar
+
+        <br><br>
+
+        <strong>Yslandy Hernandez</strong><br>
+        Atención en Bariloche y soporte en endosos y documentación.<br>
+        +54 9 2944 71-7058<br>
+        info@gruponatale.com.ar
+
+    </div>
+</div>
+<div id="ubicacion" class="section">
+    <div class="form-box">
+        <h2>Ubicación</h2>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Av.+Angel+Gallardo+520,+San+Carlos+de+Bariloche,+Rio+Negro,+Argentina" 
+           target="_blank" 
+           style="text-decoration:none; color:#5e2bbf; font-weight:600;">
+           
+           📍 Av. Ángel Gallardo 520,<br>
+           8400 San Carlos de Bariloche,<br>
+           Río Negro, Argentina
+           
+        </a>
+
+    </div>
+</div>
+
+<div id="redes" class="section">
+    <div class="form-box">
+        <h2>Redes Sociales</h2>
+        <p>Instagram: @gruponatale</p>
+        <p>Facebook: Grupo Natale Seguros</p>
+    </div>
+</div>
+</div>
+
+<div class="sidebar" id="menu">
+    <h3>Menú</h3>
+
+    <a onclick="mostrarSeccion('inicio')">🏠 Inicio</a>
+    <a onclick="mostrarSeccion('consulta')">📩 Consulta</a>
+    <a onclick="mostrarSeccion('cotizacion')">🚗 Cotización</a>
+    <a onclick="mostrarSeccion('nosotros')">🏢 Quiénes Somos</a>
+    <a onclick="mostrarSeccion('ubicacion')">📍 Ubicación</a>
+    <a onclick="mostrarSeccion('redes')">🌐 Redes</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="cerrarMenu()"></div>
+
+<!-- BOTÓN -->
+<a href="javascript:void(0)" 
+   onclick="abrirModal()" 
+   class="btn-autogestion-float"
+   id="btnAuto">
+    Autogestión
+</a>
+
+<!-- MODAL -->
+<div id="modalAutogestion" class="modal-autogestion">
+    <div class="modal-contenido">
+        <h2>Autogestión</h2>
+        <button onclick="mostrarSeccion('consulta'); cerrarModal();" class="opcion-btn">
+            📩 Enviar Consulta
+        </button>
+        <button onclick="mostrarSeccion('cotizacion'); cerrarModal();" class="opcion-btn">
+            🚗 Solicitar Cotización
+        </button>
+        <button onclick="mostrarSeccion('cobranzas'); cerrarModal();">
+    💰 Gestiones de Cobranzas
+</button>
+        <button onclick="mostrarSeccion('siniestros'); cerrarModal();">
+    🚨 Gestiones de Siniestros
+</button>
+        <button onclick="cerrarModal()" class="cerrar-btn">Cerrar</button>
+    </div>
+</div>
+
+<script>
+function abrirMenu(){
+    document.getElementById("menu").classList.add("active");
+    document.getElementById("overlay").classList.add("active");
+
+    // Ocultar botón autogestión
+    document.getElementById("btnAuto").style.display = "none";
+}
+function cerrarMenu(){
+    document.getElementById("menu").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+
+    // Mostrar botón solo si estamos en inicio
+    var inicioActiva = document.getElementById("inicio").classList.contains("active");
+    if(inicioActiva){
+        document.getElementById("btnAuto").style.display = "block";
+    }
+}
+function mostrarSeccion(id){
+
+    var secciones = document.querySelectorAll(".section");
+    secciones.forEach(s => s.classList.remove("active"));
+
+    document.getElementById(id).classList.add("active");
+
+    // Mostrar u ocultar botón Autogestión
+    if(id === "inicio"){
+        document.getElementById("btnAuto").style.display = "block";
+    } else {
+        document.getElementById("btnAuto").style.display = "none";
+    }
+
+    cerrarMenu();
+}
+function abrirModal(){
+    document.getElementById("modalAutogestion").style.display="flex";
+}
+function cerrarModal(){
+    document.getElementById("modalAutogestion").style.display="none";
+}
+function enviarConsulta(){
+    var nombre = document.getElementById("nombreConsulta").value;
+    var dni = document.getElementById("dniConsulta").value;
+    var email = document.getElementById("emailConsulta").value;
+    var mensaje = document.getElementById("mensajeConsulta").value;
+
+    var texto = "Nueva Consulta%0A%0A"
+        + "Nombre: " + nombre
+        + "%0ADNI: " + dni
+        + "%0AEmail: " + email
+        + "%0AMensaje: " + mensaje;
+
+    window.open("https://wa.me/5492983308145?text=" + texto);
+}
+function enviarCotizacion(){
+
+var nombre=document.getElementById("nombreCoti").value;
+var dni=document.getElementById("dniCoti").value;
+var cp=document.getElementById("cpCoti").value;
+var telefono=document.getElementById("telefonoCoti").value;
+var email=document.getElementById("emailCoti").value;
+var tipo=document.getElementById("tipoCoti").value;
+var detalle=document.getElementById("detalleCoti").value;
+
+var texto="Nueva Cotización%0A%0A"
++"Nombre: "+nombre
++"%0ADNI: "+dni
++"%0ACódigo Postal: "+cp
++"%0ATeléfono: "+telefono
++"%0AEmail: "+email
++"%0ATipo: "+tipo
++"%0ADetalle: "+detalle;
+
+
+// 🔹 AUTOMOTOR Y MOTOVEHÍCULO
+if(tipo==="Automotor" || tipo==="Motovehículo"){
+
+var marca=document.getElementById("marca")?.value || "";
+var modelo=document.getElementById("modelo")?.value || "";
+var anio=document.getElementById("anio")?.value || "";
+var patente=document.getElementById("patente")?.value || "";
+
+texto += "%0AMarca: "+marca
++"%0AModelo: "+modelo
++"%0AAño: "+anio
++"%0APatente: "+patente;
+
+}
+
+
+// 🔹 ACCIDENTES PERSONALES
+if(tipo==="Accidentes personales"){
+
+var actividad=document.getElementById("actividad")?.value || "";
+var altura=document.getElementById("altura")?.value || "";
+var vigencia=document.getElementById("vigencia")?.value || "";
+var cantidad=document.getElementById("cantidad")?.value || "";
+var clausula=document.getElementById("clausula")?.value || "";
+
+texto += "%0ATipo de actividad: "+actividad
++"%0ATrabaja en altura: "+altura
++"%0APeriodo de vigencia: "+vigencia
++"%0ACantidad personas: "+cantidad
++"%0ACláusula a favor de entidad: "+clausula;
+
+}
+
+window.open("https://wa.me/5492983308145?text="+texto,"_blank");
+
+}
+
+function mostrarCampos() {
+    var tipo = document.getElementById("tipoCoti").value;
+
+    // Ocultar todos
+    document.getElementById("camposAutomotor").style.display = "none";
+    document.getElementById("camposAccidentes").style.display = "none";
+
+    // Mostrar automotor y moto
+    if (tipo === "Automotor" || tipo === "Motovehículo") {
+        document.getElementById("camposAutomotor").style.display = "block";
+    }
+
+    // Mostrar accidentes personales
+    if (tipo === "Accidentes personales") {
+        document.getElementById("camposAccidentes").style.display = "block";
+    }
+}
+ 
+function enviarSiniestro() {
+
+    var nombre = document.getElementById("sin_nombre").value;
+    var dni = document.getElementById("sin_dni").value;
+    var tipo = document.getElementById("sin_tipo").value;
+    var poliza = document.getElementById("sin_poliza").value;
+    var mensaje = document.getElementById("sin_mensaje").value;
+
+    var texto = "🚨 *Gestión de Siniestro*%0A%0A"
+        + "👤 Nombre: " + nombre + "%0A"
+        + "🆔 DNI: " + dni + "%0A"
+        + "📄 Tipo de Consulta: " + tipo + "%0A"
+        + "🚗 Póliza/Patente: " + poliza + "%0A%0A"
+        + "📝 Consulta:%0A" + mensaje;
+
+    var telefono = "542944411007";
+
+    window.open("https://wa.me/" + telefono + "?text=" + texto, "_blank");
+}
+
+window.onload = function() {
+    mostrarSeccion("inicio");
+}
+    
+
+    
+function enviarCobranza() {
+
+    var nombre = document.getElementById("cob_nombre").value;
+    var dni = document.getElementById("cob_dni").value;
+    var tipo = document.getElementById("cob_tipo").value;
+    var poliza = document.getElementById("cob_poliza").value;
+    var mensaje = document.getElementById("cob_mensaje").value;
+
+    var texto = "💰 *Gestión de Cobranza*%0A%0A"
+        + "👤 Nombre: " + nombre + "%0A"
+        + "🆔 DNI: " + dni + "%0A"
+        + "📄 Tipo de Consulta: " + tipo + "%0A"
+        + "🚗 Póliza/Patente: " + poliza + "%0A%0A"
+        + "📝 Consulta:%0A" + mensaje;
+
+    var telefono = "5492983536253";
+
+}
+// 👇 PEGAR ESTO ACÁ
+window.onload = function() {
+    mostrarSeccion("inicio");
+}
+
+</script>
+
+</body>
+</html>
